@@ -1,4 +1,4 @@
-import 'dart:io'; // We need this for image files
+import 'dart:io';
 import 'package:flutter/material.dart';
 
 class OnboardingViewModel extends ChangeNotifier {
@@ -8,7 +8,7 @@ class OnboardingViewModel extends ChangeNotifier {
   String? phone;
 
   // Screen 2: Age
-  int age = 25; // Default age
+  int age = 25; 
 
   // Screen 3: Gender
   String? gender;
