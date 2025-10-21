@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 import 'package:hamsafar/viewmodels/onboarding_viewmodel.dart';
 import 'package:hamsafar/screens/onboarding/image_selection_screen.dart';
 
-// --- Color Constants ---
 const Color kSplashBackground = Color(0xfffadede);
 const Color kPrimaryPink = Color(0xFFFF5069);
 const Color kAccentPink = Color(0xFFFF8A9B);
@@ -18,7 +17,6 @@ class HobbiesScreen extends StatefulWidget {
 }
 
 class _HobbiesScreenState extends State<HobbiesScreen> {
-  // --- Data & State ---
   final List<Map<String, String>> _interests = [
     {'name': "Reading", 'image': 'assets/images/book.png'},
     {'name': "Photography", 'image': 'assets/images/diaphragm.png'},
@@ -40,21 +38,30 @@ class _HobbiesScreenState extends State<HobbiesScreen> {
   @override
   void initState() {
     super.initState();
-    final initialHobbies = Provider.of<OnboardingViewModel>(context, listen: false).hobbies;
+    final initialHobbies = Provider.of<OnboardingViewModel>(
+      context,
+      listen: false,
+    ).hobbies;
     _selectedHobbies.addAll(initialHobbies);
   }
 
-  // --- Continue Logic (Unchanged) ---
   void _handleContinue() {
     if (_selectedHobbies.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select at least one interest'), duration: Duration(seconds: 1)),
+        const SnackBar(
+          content: Text('Please select at least one interest'),
+          duration: Duration(seconds: 1),
+        ),
       );
       return;
     }
-    setState(() { _isLoading = true; });
-    final onboardingViewModel = Provider.of<OnboardingViewModel>(context, listen: false);
-    onboardingViewModel.updateHobbies(_selectedHobbies.toList());
+    setState(() {
+      _isLoading = true;
+    });
+    Provider.of<OnboardingViewModel>(
+      context,
+      listen: false,
+    ).updateHobbies(_selectedHobbies.toList());
     Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => const ImageSelectionScreen()),
@@ -78,12 +85,10 @@ class _HobbiesScreenState extends State<HobbiesScreen> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24.0),
-          // --- SIMPLE LAYOUT: COLUMN ---
-          // This Column lays out its children vertically.
+
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // --- 1. Progress Indicator ---
               Container(
                 height: 8,
                 decoration: BoxDecoration(
@@ -92,7 +97,7 @@ class _HobbiesScreenState extends State<HobbiesScreen> {
                 ),
                 child: FractionallySizedBox(
                   alignment: Alignment.centerLeft,
-                  widthFactor: 0.4, // Step 4 / 10
+                  widthFactor: 0.4,
                   child: Container(
                     decoration: BoxDecoration(
                       color: kPrimaryPink,
@@ -103,7 +108,6 @@ class _HobbiesScreenState extends State<HobbiesScreen> {
               ),
               const SizedBox(height: 40),
 
-              // --- 2. Titles ---
               const Text(
                 "Select up to 3 interests",
                 textAlign: TextAlign.center,
@@ -125,19 +129,14 @@ class _HobbiesScreenState extends State<HobbiesScreen> {
               ),
               const SizedBox(height: 30),
 
-              // --- 3. Hobbies Grid (FIXED) ---
-              // Expanded gives the GridView a finite, defined space
-              // (all the space left in the Column).
               Expanded(
-                // GridView.builder is a simple, standard widget for grids.
-                // It will scroll internally if the content overflows.
                 child: GridView.builder(
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,    // 3 columns
-                    crossAxisSpacing: 12, // Space between columns
-                    mainAxisSpacing: 12,  // Space between rows
-                    childAspectRatio: 1.0,  // Makes the items square
+                    crossAxisCount: 3,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                    childAspectRatio: 1.0,
                   ),
                   itemCount: _interests.length,
                   itemBuilder: (context, index) {
@@ -145,7 +144,6 @@ class _HobbiesScreenState extends State<HobbiesScreen> {
                     final interestName = interest['name']!;
                     final isSelected = _selectedHobbies.contains(interestName);
 
-                    // Use GestureDetector for tap detection
                     return GestureDetector(
                       onTap: () {
                         setState(() {
@@ -155,45 +153,56 @@ class _HobbiesScreenState extends State<HobbiesScreen> {
                             _selectedHobbies.add(interestName);
                           } else {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Maximum 3 interests allowed'), duration: Duration(seconds: 1)),
+                              const SnackBar(
+                                content: Text('Maximum 3 interests allowed'),
+                                duration: Duration(seconds: 1),
+                              ),
                             );
                           }
                         });
                       },
-                      // Use AnimatedContainer for selection visual
+
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 200),
                         decoration: BoxDecoration(
                           color: isSelected ? kPrimaryPink : Colors.white,
-                          borderRadius: BorderRadius.circular(12), // Square box
+                          borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: isSelected ? kPrimaryPink : Colors.grey.shade300,
+                            color: isSelected
+                                ? kPrimaryPink
+                                : Colors.grey.shade300,
                             width: 1.5,
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: isSelected ? kShadowColor.withOpacity(0.5) : Colors.black.withOpacity(0.06),
+                              color: isSelected
+                                  ? kShadowColor.withOpacity(0.5)
+                                  : Colors.black.withOpacity(0.06),
                               blurRadius: isSelected ? 8 : 4,
                               offset: const Offset(0, 4),
                             ),
                           ],
                         ),
-                        // Content of the box (Icon + Text)
+
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Image.asset(
                               interest['image']!,
-                              width: 32, // Icon size
+                              width: 32,
                               height: 32,
-                              color: isSelected ? Colors.white : Colors.black.withOpacity(0.7),
+                              color: isSelected
+                                  ? Colors.white
+                                  : Colors.black.withOpacity(0.7),
                             ),
                             const SizedBox(height: 8),
                             Text(
                               interestName,
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                color: isSelected ? Colors.white : Colors.black87,
+                                color: isSelected
+                                    ? Colors.white
+                                    : Colors.black87,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -205,31 +214,51 @@ class _HobbiesScreenState extends State<HobbiesScreen> {
                   },
                 ),
               ),
-              // --- End Interests Grid ---
 
-              const SizedBox(height: 20), // Space above button
+              const SizedBox(height: 20),
 
-              // --- 4. Continue Button (at bottom) ---
               SizedBox(
                 width: 250,
                 height: 56,
                 child: ElevatedButton(
-                  onPressed: _isLoading || !canContinue ? null : _handleContinue,
+                  onPressed: _isLoading || !canContinue
+                      ? null
+                      : _handleContinue,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: kPrimaryPink,
                     foregroundColor: Colors.white,
-                    disabledBackgroundColor: canContinue ? kAccentPink.withOpacity(0.5) : Colors.grey.shade300,
-                    disabledForegroundColor: canContinue ? Colors.white.withOpacity(0.7) : Colors.grey.shade500,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(50)),
+                    disabledBackgroundColor: canContinue
+                        ? kAccentPink.withOpacity(0.5)
+                        : Colors.grey.shade300,
+                    disabledForegroundColor: canContinue
+                        ? Colors.white.withOpacity(0.7)
+                        : Colors.grey.shade500,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(50),
+                    ),
                     elevation: _isLoading ? 0 : 5,
                     shadowColor: kShadowColor,
                   ),
                   child: _isLoading
-                      ? const SizedBox(height: 24, width: 24, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white))
-                      : const Text('Continue', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, letterSpacing: 0.5)),
+                      ? const SizedBox(
+                          height: 24,
+                          width: 24,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.5,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Text(
+                          'Continue',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
                 ),
               ),
-              const SizedBox(height: 40), // Bottom padding
+              const SizedBox(height: 40),
             ],
           ),
         ),

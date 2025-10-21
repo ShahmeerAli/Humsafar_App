@@ -1,19 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart'; // <-- ADDED
-import 'package:google_sign_in/google_sign_in.dart'; // <-- ADDED
-// We removed 'user_info_screen.dart' as AuthGate handles navigation
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
-// Renamed from LoginScreen to match your AuthGate's import
 class ContinueWithGoogleScreen extends StatefulWidget {
   const ContinueWithGoogleScreen({super.key});
 
   @override
-  // Renamed state to match
   State<ContinueWithGoogleScreen> createState() =>
       _ContinueWithGoogleScreenState();
 }
 
-// Renamed state class
 class _ContinueWithGoogleScreenState extends State<ContinueWithGoogleScreen> {
   bool _isLoading = false;
 
@@ -23,13 +19,10 @@ class _ContinueWithGoogleScreenState extends State<ContinueWithGoogleScreen> {
     });
 
     try {
-      // 1. Start the Google Sign-In process
-      // YOUR CODE WAS CORRECT:
       GoogleSignIn googleSignIn = GoogleSignIn();
       final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
 
       if (googleUser == null) {
-        // The user canceled
         if (mounted) {
           setState(() {
             _isLoading = false;
@@ -38,20 +31,14 @@ class _ContinueWithGoogleScreenState extends State<ContinueWithGoogleScreen> {
         return;
       }
 
-      // 2. Get Google Auth details
       final GoogleSignInAuthentication googleAuth =
           await googleUser.authentication;
 
-      // 3. Create a Firebase credential
-      // THIS IS THE OTHER FIX: Only 'idToken' is needed
       final OAuthCredential credential = GoogleAuthProvider.credential(
         idToken: googleAuth.idToken,
       );
 
-      // 4. Sign in to Firebase
       await FirebaseAuth.instance.signInWithCredential(credential);
-
-      // AuthGate will handle navigation
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(
@@ -64,7 +51,6 @@ class _ContinueWithGoogleScreenState extends State<ContinueWithGoogleScreen> {
     }
   }
 
-  // --- YOUR TEAMMATE'S UI CODE (UNCHANGED) ---
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -88,7 +74,6 @@ class _ContinueWithGoogleScreenState extends State<ContinueWithGoogleScreen> {
             child: Column(
               children: [
                 if (_isLoading)
-                  // This LinearProgressIndicator will now work with our REAL logic
                   const SizedBox(
                     height: 5,
                     child: LinearProgressIndicator(
@@ -226,7 +211,6 @@ class _ContinueWithGoogleScreenState extends State<ContinueWithGoogleScreen> {
             ),
           ),
 
-          // Continue Button positioned in center of circle (on top of everything)
           Positioned(
             left: 0,
             right: 0,
@@ -238,7 +222,6 @@ class _ContinueWithGoogleScreenState extends State<ContinueWithGoogleScreen> {
                   width: 280,
                   height: 56,
                   child: ElevatedButton(
-                    // This onPressed now calls our REAL function
                     onPressed: _isLoading ? null : _handleGoogleSignIn,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white,
@@ -270,7 +253,6 @@ class _ContinueWithGoogleScreenState extends State<ContinueWithGoogleScreen> {
                               width: 1,
                             ),
                           ),
-                          // This 'G' logo is fine, you can replace it later
                           child: const Center(
                             child: Text(
                               'G',
@@ -284,7 +266,6 @@ class _ContinueWithGoogleScreenState extends State<ContinueWithGoogleScreen> {
                         ),
                         const SizedBox(width: 12),
                         Flexible(
-                          // This text will update automatically with _isLoading
                           child: Text(
                             _isLoading
                                 ? 'Signing in...'

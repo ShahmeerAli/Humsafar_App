@@ -8,7 +8,7 @@ class OnboardingViewModel extends ChangeNotifier {
   String? phone;
 
   // Screen 2: Age
-  int age = 25; 
+  int age = 25;
 
   // Screen 3: Gender
   String? gender;

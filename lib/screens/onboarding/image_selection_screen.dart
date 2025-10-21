@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:hamsafar/viewmodels/onboarding_viewmodel.dart';
 import 'package:hamsafar/screens/onboarding/lifestyle_screen.dart';
 
-// --- Color Constants ---
+
 const Color kSplashBackground = Color(0xfffadede);
 const Color kPrimaryPink = Color(0xFFFF5069);
 const Color kAccentPink = Color(0xFFFF8A9B);
@@ -21,30 +21,41 @@ class ImageSelectionScreen extends StatefulWidget {
 
 class _ImageSelectionScreenState extends State<ImageSelectionScreen> {
   final ImagePicker _picker = ImagePicker();
-  final bool _isLoading = false; // Note: This isn't used in _handleContinue
+  final bool _isLoading = false; 
 
-  // --- Image Picking Logic (Unchanged) ---
+  
   Future<File?> _pickImage(ImageSource source) async {
     try {
-      final XFile? pickedFile = await _picker.pickImage( source: source, imageQuality: 50,);
+      final XFile? pickedFile = await _picker.pickImage(
+        source: source,
+        imageQuality: 50,
+      );
       if (pickedFile != null) return File(pickedFile.path);
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar( SnackBar(content: Text('Error picking image: $e')),);
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error picking image: $e')));
+      }
       print('Error picking image: $e');
     }
     return null;
   }
 
-  // --- Show Options (Gallery/Camera/Remove) ---
-  void _showImageSourceActionSheet(BuildContext context, {required int gridIndex}) {
-    // ... (This function is correct and unchanged) ...
+  
+  void _showImageSourceActionSheet(
+    BuildContext context, {
+    required int gridIndex,
+  }) {
+    
     final viewModel = Provider.of<OnboardingViewModel>(context, listen: false);
     final bool isProfilePic = (gridIndex == 0);
-    final int otherImageIndex = gridIndex - 1; 
+    final int otherImageIndex = gridIndex - 1;
 
     bool isFilled = isProfilePic
         ? viewModel.profilePic != null
-        : (otherImageIndex >= 0 && otherImageIndex < viewModel.otherImages.length);
+        : (otherImageIndex >= 0 &&
+              otherImageIndex < viewModel.otherImages.length);
 
     showModalBottomSheet(
       context: context,
@@ -87,10 +98,10 @@ class _ImageSelectionScreenState extends State<ImageSelectionScreen> {
                   Navigator.of(context).pop();
                   final imageFile = await _pickImage(ImageSource.camera);
                   if (imageFile != null) {
-                     if (isProfilePic) {
+                    if (isProfilePic) {
                       viewModel.setProfilePic(imageFile);
                     } else if (viewModel.otherImages.length < 5) {
-                       viewModel.addOtherImage(imageFile);
+                      viewModel.addOtherImage(imageFile);
                     }
                   }
                 },
@@ -102,7 +113,7 @@ class _ImageSelectionScreenState extends State<ImageSelectionScreen> {
     );
   }
 
-  // --- Continue Logic (Unchanged) ---
+  
   void _handleContinue() {
     final viewModel = Provider.of<OnboardingViewModel>(context, listen: false);
     if (viewModel.profilePic == null) {
@@ -119,7 +130,7 @@ class _ImageSelectionScreenState extends State<ImageSelectionScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Use context.watch to rebuild when images change
+    
     final viewModel = context.watch<OnboardingViewModel>();
     final bool canContinue = viewModel.profilePic != null;
 
@@ -133,81 +144,113 @@ class _ImageSelectionScreenState extends State<ImageSelectionScreen> {
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      // --- Use SingleChildScrollView for the whole body ---
+      
       body: SingleChildScrollView(
-        // Use standard Padding
+        
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 0),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start, // Align titles left
+          crossAxisAlignment: CrossAxisAlignment.start, 
           children: [
-            // --- Progress Indicator ---
+            
             Container(
               height: 8,
-              decoration: BoxDecoration( color: kLightPlaceholder, borderRadius: BorderRadius.circular(10),),
+              decoration: BoxDecoration(
+                color: kLightPlaceholder,
+                borderRadius: BorderRadius.circular(10),
+              ),
               child: FractionallySizedBox(
                 alignment: Alignment.centerLeft,
-                widthFactor: 0.5, // Step 5 / 10
-                child: Container( decoration: BoxDecoration( color: kPrimaryPink, borderRadius: BorderRadius.circular(10),),),
+                widthFactor: 0.5, 
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: kPrimaryPink,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 40),
 
-            // --- Titles ---
+            
             const Text(
               'Upload Your Photos',
-              style: TextStyle( fontSize: 28, fontWeight: FontWeight.w700, color: Colors.black87,),
+              style: TextStyle(
+                fontSize: 28,
+                fontWeight: FontWeight.w700,
+                color: Colors.black87,
+              ),
             ),
             const SizedBox(height: 8),
             Text(
               "Add a profile picture and up to 5 other photos.",
-              style: TextStyle( fontSize: 15, color: Colors.grey.shade700, height: 1.4,),
+              style: TextStyle(
+                fontSize: 15,
+                color: Colors.grey.shade700,
+                height: 1.4,
+              ),
             ),
             const SizedBox(height: 30),
 
-            // --- Image Grid Section ---
+            
             const Text(
               "Profile Picture (Required)",
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.black87),
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Colors.black87,
+              ),
             ),
             const SizedBox(height: 10),
-            // Main profile picture slot
+            
             AspectRatio(
-              aspectRatio: 1.0, // Make it square
-              child: _buildImageSlot(context: context, gridIndex: 0, viewModel: viewModel),
+              aspectRatio: 1.0, 
+              child: _buildImageSlot(
+                context: context,
+                gridIndex: 0,
+                viewModel: viewModel,
+              ),
             ),
             const SizedBox(height: 25),
             Text(
-              "Other Photos (${viewModel.otherImages.length} / 5)", // Dynamic count
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.black87),
+              "Other Photos (${viewModel.otherImages.length} / 5)", 
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Colors.black87,
+              ),
             ),
             const SizedBox(height: 10),
 
-            // Grid for remaining photos
+            
             GridView.builder(
-              shrinkWrap: true, // Needs this inside SingleChildScrollView
-              physics: const NeverScrollableScrollPhysics(), // Parent scrolls
+              shrinkWrap: true, 
+              physics: const NeverScrollableScrollPhysics(), 
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3, // 3 columns
+                crossAxisCount: 3, 
                 crossAxisSpacing: 12,
                 mainAxisSpacing: 12,
-                childAspectRatio: 1.0, // Square items
+                childAspectRatio: 1.0, 
               ),
-              itemCount: 5, // Always show 5 slots for "other photos"
+              itemCount: 5, 
               itemBuilder: (context, index) {
-                // gridIndex 1-5
+                
                 final gridIndex = index + 1;
-                // otherImageIndex 0-4
+                
                 final otherImageIndex = index;
 
-                // Show filled slot
+                
                 if (otherImageIndex < viewModel.otherImages.length) {
-                  return _buildImageSlot(context: context, gridIndex: gridIndex, viewModel: viewModel);
+                  return _buildImageSlot(
+                    context: context,
+                    gridIndex: gridIndex,
+                    viewModel: viewModel,
+                  );
                 }
-                // Show add button if this is the next available slot
+                
                 else if (otherImageIndex == viewModel.otherImages.length) {
                   return _buildAddSlot(context: context, gridIndex: gridIndex);
                 }
-                // Show empty placeholder
+                
                 else {
                   return Container(
                     decoration: BoxDecoration(
@@ -218,38 +261,57 @@ class _ImageSelectionScreenState extends State<ImageSelectionScreen> {
                 }
               },
             ),
-            // --- End Image Grid ---
 
-            const SizedBox(height: 40), // Space above button
-
-            // --- Continue Button ---
+            
+            const SizedBox(height: 40), 
+            
             SizedBox(
-              width: double.infinity, // Full width button
+              width: double.infinity, 
               height: 56,
               child: ElevatedButton(
                 onPressed: _isLoading || !canContinue ? null : _handleContinue,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: kPrimaryPink,
                   foregroundColor: Colors.white,
-                  disabledBackgroundColor: canContinue ? kAccentPink.withOpacity(0.5) : Colors.grey.shade300,
-                  disabledForegroundColor: canContinue ? Colors.white.withOpacity(0.7) : Colors.grey.shade500,
-                  shape: RoundedRectangleBorder( borderRadius: BorderRadius.circular(50),),
+                  disabledBackgroundColor: canContinue
+                      ? kAccentPink.withOpacity(0.5)
+                      : Colors.grey.shade300,
+                  disabledForegroundColor: canContinue
+                      ? Colors.white.withOpacity(0.7)
+                      : Colors.grey.shade500,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(50),
+                  ),
                   elevation: _isLoading ? 0 : 5,
                   shadowColor: kShadowColor,
                 ),
                 child: _isLoading
-                    ? const SizedBox( height: 24, width: 24, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white,),)
-                    : const Text( 'Continue', style: TextStyle( fontSize: 18, fontWeight: FontWeight.w600, letterSpacing: 0.5,),),
+                    ? const SizedBox(
+                        height: 24,
+                        width: 24,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2.5,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Text(
+                        'Continue',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
               ),
             ),
-            const SizedBox(height: 40), // Bottom padding
+            const SizedBox(height: 40), 
           ],
         ),
       ),
     );
   }
 
-  // --- Helper Widget to build each image slot ---
+  
   Widget _buildImageSlot({
     required BuildContext context,
     required int gridIndex,
@@ -259,7 +321,9 @@ class _ImageSelectionScreenState extends State<ImageSelectionScreen> {
     final int otherImageIndex = gridIndex - 1;
     File? imageFile = isProfilePic
         ? viewModel.profilePic
-        : (otherImageIndex < viewModel.otherImages.length ? viewModel.otherImages[otherImageIndex] : null);
+        : (otherImageIndex < viewModel.otherImages.length
+              ? viewModel.otherImages[otherImageIndex]
+              : null);
     bool isFilled = imageFile != null;
 
     return GestureDetector(
@@ -269,23 +333,30 @@ class _ImageSelectionScreenState extends State<ImageSelectionScreen> {
           color: Colors.grey.shade200,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isProfilePic && !isFilled ? kPrimaryPink.withOpacity(0.6) : Colors.grey.shade300,
+            color: isProfilePic && !isFilled
+                ? kPrimaryPink.withOpacity(0.6)
+                : Colors.grey.shade300,
             width: isProfilePic && !isFilled ? 2 : 1,
           ),
         ),
-        // Use ClipRRect to contain the image
+        
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(11.0), // Slightly smaller than container
+          borderRadius: BorderRadius.circular(
+            11.0,
+          ), 
           child: isFilled
               ? Image.file(
                   imageFile,
                   fit: BoxFit.cover,
-                  width: double.infinity, // Fill the container
+                  width: double.infinity, 
                   height: double.infinity,
                 )
-              : Center( // Show Add icon if empty
+              : Center(
+                  
                   child: Icon(
-                    isProfilePic ? Icons.add_a_photo_outlined : Icons.add_circle_outline,
+                    isProfilePic
+                        ? Icons.add_a_photo_outlined
+                        : Icons.add_circle_outline,
                     size: isProfilePic ? 50 : 30,
                     color: Colors.grey.shade500,
                   ),
@@ -295,8 +366,11 @@ class _ImageSelectionScreenState extends State<ImageSelectionScreen> {
     );
   }
 
-  // --- Helper Widget for the "Add More" slot ---
-  Widget _buildAddSlot({ required BuildContext context, required int gridIndex,}) {
+  
+  Widget _buildAddSlot({
+    required BuildContext context,
+    required int gridIndex,
+  }) {
     return GestureDetector(
       onTap: () => _showImageSourceActionSheet(context, gridIndex: gridIndex),
       child: Container(
@@ -306,14 +380,10 @@ class _ImageSelectionScreenState extends State<ImageSelectionScreen> {
           border: Border.all(
             color: Colors.grey.shade300,
             width: 1,
-            style: BorderStyle.solid
+            style: BorderStyle.solid,
           ),
         ),
-        child: Icon(
-          Icons.add,
-          size: 30,
-          color: Colors.grey.shade500,
-        ),
+        child: Icon(Icons.add, size: 30, color: Colors.grey.shade500),
       ),
     );
   }
