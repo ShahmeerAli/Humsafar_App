@@ -5,7 +5,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:hamsafar/viewmodels/onboarding_viewmodel.dart';
 import 'package:hamsafar/models/user_model.dart';
 
-// --- Color Constants ---
+
 const Color kSplashBackground = Color(0xfffadede);
 const Color kPrimaryPink = Color(0xFFFF5069);
 const Color kAccentPink = Color(0xFFFF8A9B);
@@ -22,7 +22,7 @@ class ReviewScreen extends StatefulWidget {
 class _ReviewScreenState extends State<ReviewScreen> {
   bool _isLoading = false;
 
-  // --- SUBMIT PROFILE LOGIC (Unchanged) ---
+  
   Future<void> _handleSubmitProfile() async {
     setState(() {
       _isLoading = true;
@@ -40,8 +40,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
       return;
     }
     try {
-      String? profilePicUrl = null; // Workaround
-      List<String> otherImageUrls = []; // Workaround
+      String? profilePicUrl = null; 
+      List<String> otherImageUrls = []; 
       UserModel finalProfile = UserModel(
         uid: user.uid,
         name: viewModel.name ?? 'N/A',
@@ -97,7 +97,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
       }
     }
   }
-  // --- END SUBMIT LOGIC ---
+  
 
   @override
   Widget build(BuildContext context) {
@@ -121,14 +121,14 @@ class _ReviewScreenState extends State<ReviewScreen> {
         ),
         centerTitle: true,
       ),
-      // --- SIMPLE LAYOUT: Column -> Expanded -> SingleChildScrollView ---
+      
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // --- 1. Progress Indicator ---
+              
               Container(
                 height: 8,
                 decoration: BoxDecoration(
@@ -137,7 +137,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 ),
                 child: FractionallySizedBox(
                   alignment: Alignment.centerLeft,
-                  widthFactor: 1.0, // Step 10 / 10
+                  widthFactor: 1.0, 
                   child: Container(
                     decoration: BoxDecoration(
                       color: kPrimaryPink,
@@ -146,10 +146,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 24), // Reduced space
-              // --- 2. Titles ---
+              const SizedBox(height: 24), 
+              
               const Text(
-                'Ready to Go?', // Changed title
+                'Ready to Go?', 
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w700,
@@ -158,7 +158,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Please review your details one last time.', // Changed subtitle
+                'Please review your details one last time.', 
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 15,
@@ -168,16 +168,16 @@ class _ReviewScreenState extends State<ReviewScreen> {
               ),
               const SizedBox(height: 24),
 
-              // --- 3. Review Sections (Scrollable) ---
+              
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.only(
                     top: 10,
                     bottom: 20,
-                  ), // Add padding for scrolling
+                  ), 
                   child: Column(
                     children: [
-                      // Header Icon (moved inside scroll)
+                      
                       Container(
                         width: 100,
                         height: 100,
@@ -351,9 +351,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 ),
               ),
 
-              // --- End Scrolling Content ---
-              const SizedBox(height: 20), // Space above button
-              // --- 5. Complete Button (Fixed at bottom) ---
+              
+              const SizedBox(height: 20), 
+              
               SizedBox(
                 width: 250,
                 height: 56,
@@ -388,7 +388,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                         ),
                 ),
               ),
-              const SizedBox(height: 40), // Bottom padding
+              const SizedBox(height: 40), 
             ],
           ),
         ),
@@ -396,7 +396,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
     );
   }
 
-  // --- Helper Widgets ---
+  
   Widget _buildSection(String title, List<Widget> children) {
     return Container(
       width: double.infinity,
@@ -430,7 +430,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
     );
   }
 
-  // --- FIXED _buildInfoRow ---
+  
   Widget _buildInfoRow(String label, String value, {bool isMultiLine = false}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -438,7 +438,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            width: 110, // Adjusted width
+            width: 110, 
             child: Text(
               '$label:',
               style: const TextStyle(
@@ -452,12 +452,12 @@ class _ReviewScreenState extends State<ReviewScreen> {
           Expanded(
             child: Text(
               value.isEmpty ? 'Not specified' : value,
-              // --- FIX ---
-              maxLines: isMultiLine ? 10 : 1, // Allow multiple lines OR just 1
+              
+              maxLines: isMultiLine ? 10 : 1, 
               overflow: isMultiLine
                   ? TextOverflow.clip
-                  : TextOverflow.ellipsis, // Ellipsis for single line
-              // --- END FIX ---
+                  : TextOverflow.ellipsis, 
+              
               style: TextStyle(
                 fontSize: 14,
                 color: value.isEmpty ? Colors.grey.shade500 : Colors.black54,
@@ -469,7 +469,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
       ),
     );
   }
-  // --- END FIX ---
+  
 
   String _getAppearanceLabel(BuildContext context) {
     final gender = Provider.of<OnboardingViewModel>(

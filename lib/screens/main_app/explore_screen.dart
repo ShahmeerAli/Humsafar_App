@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 
-// --- Color Constants ---
+
 const Color kSplashBackground = Color(0xfffadede);
 const Color kPrimaryPink = Color(0xFFFF5069);
 const Color kAccentPink = Color(0xFFFF8A9B);
 const Color kLightPlaceholder = Color(0xFFFFE9F1);
-// New color for the text gradient
-const Color kDarkPink = Color(0xFF880E4F); // A dark, rich pink/maroon
 
-// --- Dummy Data Structure ---
-// Using a simple class to hold the dummy data
+const Color kDarkPink = Color(0xFF880E4F); 
+
+
+
 class DummyProfile {
   final String id;
   final String name;
   final int age;
   final String location;
-  final IconData icon; // Using an icon instead of an image
+  final IconData icon; 
 
   DummyProfile({
     required this.id,
@@ -27,19 +27,19 @@ class DummyProfile {
   });
 }
 
-// Renamed from DashBoard to ExploreScreen
+
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
 
   @override
-  // Renamed from DashBoardState
+  
   State<ExploreScreen> createState() => _ExploreScreenState();
 }
 
 class _ExploreScreenState extends State<ExploreScreen> {
   final CardSwiperController _controller = CardSwiperController();
 
-  // --- USE DUMMY PROFILE DATA ---
+  
   final List<DummyProfile> _dummyProfiles = [
     DummyProfile(
       id: '1',
@@ -78,13 +78,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
     ),
   ];
 
-  // --- Teammate's Synchronous Swipe Logic ---
+  
   bool _onSwipe(
     int previousIndex,
     int? currentIndex,
     CardSwiperDirection direction,
   ) {
-    // Add print statements to show it's working
+    
     if (direction == CardSwiperDirection.right) {
       print('Liked (Dummy): ${_dummyProfiles[previousIndex].name}');
     } else if (direction == CardSwiperDirection.left) {
@@ -92,7 +92,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     } else if (direction == CardSwiperDirection.top) {
       print('Superliked (Dummy): ${_dummyProfiles[previousIndex].name}');
     }
-    return true; // Return true as per teammate's code
+    return true; 
   }
 
   @override
@@ -101,7 +101,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xffffffff), kSplashBackground], // Use constant
+            colors: [Color(0xffffffff), kSplashBackground], 
             begin: Alignment.bottomCenter,
             end: Alignment.topCenter,
           ),
@@ -109,14 +109,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
         child: SafeArea(
           child: Column(
             children: [
-              // --- Top Bar (Teammate's UI) ---
+              
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: IconButton(
-                      // Use IconButton for tap effect
+                      
                       icon: Image.asset("assets/images/filter.png"),
                       onPressed: () => print("Filter pressed"),
                     ),
@@ -124,7 +124,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: IconButton(
-                      // Use IconButton
+                      
                       icon: Image.asset("assets/images/heart.png"),
                       onPressed: () => print("Likes pressed"),
                     ),
@@ -133,18 +133,18 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
               const SizedBox(height: 20, width: double.infinity),
 
-              // --- Card Swiper (Teammate's Widget) ---
+              
               Container(
                 width: double.infinity,
-                height: 550, // Use teammate's fixed height
+                height: 550, 
                 child: CardSwiper(
                   controller: _controller,
-                  onSwipe: _onSwipe, // Use our updated function
+                  onSwipe: _onSwipe, 
                   cardsCount: _dummyProfiles.length,
                   cardBuilder:
                       (context, index, percentThresholdX, percentThresholdY) {
                         final profile =
-                            _dummyProfiles[index]; // Get current profile
+                            _dummyProfiles[index]; 
                         return InkWell(
                           onTap: () {},
                           child: Card(
@@ -154,13 +154,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             ),
                             shadowColor: Colors.pink.shade300,
                             child: ClipRRect(
-                              // Clip children to card's rounded border
+                              
                               borderRadius: BorderRadius.circular(18),
                               child: Stack(
                                 fit:
-                                    StackFit.expand, // Make stack fill the card
+                                    StackFit.expand, 
                                 children: [
-                                  // --- ENHANCED: Icon Background ---
+                                  
                                   Container(
                                     decoration: const BoxDecoration(
                                       gradient: LinearGradient(
@@ -173,13 +173,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                       ),
                                     ),
                                     child: Icon(
-                                      profile.icon, // Use IconData
-                                      size: 200, // Make icon large
+                                      profile.icon, 
+                                      size: 200, 
                                       color: kPrimaryPink.withOpacity(0.7),
                                     ),
                                   ),
 
-                                  // --- ENHANCED: Text Gradient ---
+                                  
                                   Positioned.fill(
                                     child: DecoratedBox(
                                       decoration: BoxDecoration(
@@ -196,9 +196,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                     ),
                                   ),
 
-                                  // --- FIXED: Dynamic Text Layout ---
+                                  
                                   Positioned(
-                                    bottom: 20, // Add padding from bottom
+                                    bottom: 20, 
                                     left: 20,
                                     right: 20,
                                     child: Column(
@@ -209,7 +209,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                         Row(
                                           children: [
                                             Text(
-                                              profile.name, // Use dynamic name
+                                              profile.name, 
                                               style: const TextStyle(
                                                 fontSize: 26,
                                                 color: Colors.white,
@@ -225,7 +225,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                             const SizedBox(width: 8),
                                             Text(
                                               profile.age
-                                                  .toString(), // Use dynamic age
+                                                  .toString(), 
                                               style: const TextStyle(
                                                 fontSize: 24,
                                                 color: Colors.white,
@@ -253,7 +253,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                             const SizedBox(width: 6),
                                             Text(
                                               profile
-                                                  .location, // Use dynamic location
+                                                  .location, 
                                               style: TextStyle(
                                                 fontSize: 16,
                                                 color: Colors.white.withOpacity(
@@ -282,12 +282,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
               const SizedBox(width: double.infinity, height: 20),
 
-              // --- Bottom Buttons (Teammate's UI, Connected Logic) ---
+              
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   ElevatedButton(
-                    onPressed: () {}, // CONNECTED
+                    onPressed: () {}, 
                     style: ElevatedButton.styleFrom(
                       shape: const CircleBorder(),
                       padding: const EdgeInsets.all(16),
@@ -302,7 +302,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     ),
                   ),
                   ElevatedButton(
-                    onPressed: () {}, // CONNECTED
+                    onPressed: () {}, 
                     style: ElevatedButton.styleFrom(
                       shape: const CircleBorder(),
                       padding: const EdgeInsets.all(24),
@@ -317,7 +317,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     ),
                   ),
                   ElevatedButton(
-                    onPressed: () {}, // CONNECTED
+                    onPressed: () {}, 
                     style: ElevatedButton.styleFrom(
                       shape: const CircleBorder(),
                       padding: const EdgeInsets.all(16),

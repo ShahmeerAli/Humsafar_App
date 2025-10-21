@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:hamsafar/viewmodels/onboarding_viewmodel.dart';
 import 'package:hamsafar/screens/onboarding/preferences_screen.dart';
 
-// --- Color Constants ---
+
 const Color kSplashBackground = Color(0xfffadede);
 const Color kPrimaryPink = Color(0xFFFF5069);
 const Color kAccentPink = Color(0xFFFF8A9B);
@@ -35,7 +35,7 @@ class _FamilyBioScreenState extends State<FamilyBioScreen> {
     super.dispose();
   }
 
-  // --- Renamed to _handleContinue ---
+  
   void _handleContinue() {
     if (_formKey.currentState!.validate()) {
       setState(() {
@@ -83,7 +83,7 @@ class _FamilyBioScreenState extends State<FamilyBioScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    // --- 1. Progress Indicator ---
+                    
                     Container(
                       height: 8,
                       decoration: BoxDecoration(
@@ -92,7 +92,7 @@ class _FamilyBioScreenState extends State<FamilyBioScreen> {
                       ),
                       child: FractionallySizedBox(
                         alignment: Alignment.centerLeft,
-                        widthFactor: 0.8, // Step 8 / 10
+                        widthFactor: 0.8, 
                         child: Container(
                           decoration: BoxDecoration(
                             color: kPrimaryPink,
@@ -103,7 +103,7 @@ class _FamilyBioScreenState extends State<FamilyBioScreen> {
                     ),
                     const SizedBox(height: 40),
 
-                    // --- 2. Header Icon (Consistent) ---
+                    
                     Container(
                       width: 100,
                       height: 100,
@@ -130,7 +130,7 @@ class _FamilyBioScreenState extends State<FamilyBioScreen> {
                     ),
                     const SizedBox(height: 24),
 
-                    // --- 3. Titles (Consistent) ---
+                    
                     const Text(
                       'Tell us about yourself',
                       style: TextStyle(
@@ -151,7 +151,7 @@ class _FamilyBioScreenState extends State<FamilyBioScreen> {
                     ),
                     const SizedBox(height: 40),
 
-                    // --- 4. Bio Text Field (FIXED) ---
+                    
                     TextFormField(
                       controller: _bioController,
                       enabled: !_isLoading,
@@ -159,11 +159,11 @@ class _FamilyBioScreenState extends State<FamilyBioScreen> {
                       maxLength: 500,
                       textCapitalization: TextCapitalization.sentences,
                       decoration: _inputDecoration(
-                        // Use the helper
+                        
                         label: 'About You & Your Family',
                         hint:
                             'Tell us about yourself, your family, values, etc...',
-                        // --- REMOVED ICON ---
+                        
                       ),
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
@@ -175,10 +175,10 @@ class _FamilyBioScreenState extends State<FamilyBioScreen> {
                         return null;
                       },
                     ),
-                    const Spacer(), // Pushes button to the bottom
+                    const Spacer(), 
 
-                    const SizedBox(height: 20), // Space above button
-                    // --- 5. Continue Button (Consistent) ---
+                    const SizedBox(height: 20), 
+                    
                     SizedBox(
                       width: 250,
                       height: 56,
@@ -204,7 +204,7 @@ class _FamilyBioScreenState extends State<FamilyBioScreen> {
                                 ),
                               )
                             : const Text(
-                                'Continue', // Changed from 'Next'
+                                'Continue', 
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w600,
@@ -213,7 +213,7 @@ class _FamilyBioScreenState extends State<FamilyBioScreen> {
                               ),
                       ),
                     ),
-                    const SizedBox(height: 40), // Bottom padding
+                    const SizedBox(height: 40), 
                   ],
                 ),
               ),
@@ -224,8 +224,8 @@ class _FamilyBioScreenState extends State<FamilyBioScreen> {
     );
   }
 
-  // --- Helper function (MODIFIED) ---
-  // This helper fixes the text alignment bug and removes the icon
+  
+  
   InputDecoration _inputDecoration({
     required String label,
     required String hint,
@@ -233,9 +233,9 @@ class _FamilyBioScreenState extends State<FamilyBioScreen> {
     return InputDecoration(
       labelText: label,
       hintText: hint,
-      // Aligns the hint text to the top-left for multiline fields
+      
       alignLabelWithHint: true,
-      // --- REMOVED prefixIcon and prefixIconConstraints ---
+      
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide(color: Colors.grey.shade300),
@@ -254,7 +254,7 @@ class _FamilyBioScreenState extends State<FamilyBioScreen> {
       ),
       filled: true,
       fillColor: Colors.white.withOpacity(0.8),
-      // Add padding *inside* the text field for the text itself
+      
       contentPadding: const EdgeInsets.symmetric(
         vertical: 16.0,
         horizontal: 16.0,

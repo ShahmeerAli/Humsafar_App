@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:hamsafar/viewmodels/onboarding_viewmodel.dart';
 import 'package:hamsafar/screens/onboarding/review_screen.dart';
 
-// --- Color Constants ---
+
 const Color kSplashBackground = Color(0xfffadede);
 const Color kPrimaryPink = Color(0xFFFF5069);
 const Color kAccentPink = Color(0xFFFF8A9B);
@@ -32,7 +32,7 @@ class _MaritalStatusScreenState extends State<MaritalStatusScreen> {
     ).maritalStatus;
   }
 
-  // --- Renamed to _handleContinue ---
+  
   void _handleContinue() {
     if (_selectedStatus == null) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -49,7 +49,7 @@ class _MaritalStatusScreenState extends State<MaritalStatusScreen> {
       context,
       MaterialPageRoute(
         builder: (context) => const ReviewScreen(),
-      ), // Navigate to Review
+      ), 
     );
   }
 
@@ -75,11 +75,11 @@ class _MaritalStatusScreenState extends State<MaritalStatusScreen> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24.0),
-          // --- SIMPLE LAYOUT: COLUMN ---
+          
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // --- 1. Progress Indicator ---
+              
               Container(
                 height: 8,
                 decoration: BoxDecoration(
@@ -88,7 +88,7 @@ class _MaritalStatusScreenState extends State<MaritalStatusScreen> {
                 ),
                 child: FractionallySizedBox(
                   alignment: Alignment.centerLeft,
-                  widthFactor: 0.9, // Step 9 / 10
+                  widthFactor: 0.9, 
                   child: Container(
                     decoration: BoxDecoration(
                       color: kPrimaryPink,
@@ -99,7 +99,7 @@ class _MaritalStatusScreenState extends State<MaritalStatusScreen> {
               ),
               const SizedBox(height: 40),
 
-              // --- 2. Header Icon (Consistent) ---
+              
               Container(
                 width: 100,
                 height: 100,
@@ -122,11 +122,11 @@ class _MaritalStatusScreenState extends State<MaritalStatusScreen> {
                   Icons.favorite_border,
                   size: 50,
                   color: Colors.white,
-                ), // Changed icon
+                ), 
               ),
               const SizedBox(height: 24),
 
-              // --- 3. Titles (Consistent) ---
+              
               const Text(
                 'What is your marital status?',
                 textAlign: TextAlign.center,
@@ -148,7 +148,7 @@ class _MaritalStatusScreenState extends State<MaritalStatusScreen> {
               ),
               const SizedBox(height: 40),
 
-              // --- 4. Selectable Options (in an Expanded ListView) ---
+              
               Expanded(
                 child: ListView.separated(
                   itemCount: _statusOptions.length,
@@ -172,7 +172,7 @@ class _MaritalStatusScreenState extends State<MaritalStatusScreen> {
                           horizontal: 20,
                         ),
                         decoration: BoxDecoration(
-                          // Use solid white for unselected, consistent with other screens
+                          
                           color: isSelected ? kPrimaryPink : Colors.white,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
@@ -225,9 +225,9 @@ class _MaritalStatusScreenState extends State<MaritalStatusScreen> {
                 ),
               ),
 
-              // --- End Selectable Options ---
-              const SizedBox(height: 20), // Space above button
-              // --- 5. Continue Button (Consistent) ---
+              
+              const SizedBox(height: 20), 
+              
               SizedBox(
                 width: 250,
                 height: 56,
@@ -239,8 +239,8 @@ class _MaritalStatusScreenState extends State<MaritalStatusScreen> {
                     backgroundColor: kPrimaryPink,
                     foregroundColor: Colors.white,
                     disabledBackgroundColor: _selectedStatus != null
-                        ? kAccentPink.withOpacity(0.5) // Loading state
-                        : Colors.grey.shade300, // Disabled state
+                        ? kAccentPink.withOpacity(0.5) 
+                        : Colors.grey.shade300, 
                     disabledForegroundColor: _selectedStatus != null
                         ? Colors.white.withOpacity(0.7)
                         : Colors.grey.shade500,
@@ -260,7 +260,7 @@ class _MaritalStatusScreenState extends State<MaritalStatusScreen> {
                           ),
                         )
                       : const Text(
-                          'Continue', // Changed from 'Next'
+                          'Continue', 
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w600,
@@ -269,7 +269,7 @@ class _MaritalStatusScreenState extends State<MaritalStatusScreen> {
                         ),
                 ),
               ),
-              const SizedBox(height: 40), // Bottom padding
+              const SizedBox(height: 40), 
             ],
           ),
         ),

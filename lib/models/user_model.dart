@@ -4,25 +4,24 @@ class UserModel {
   final String uid;
   final String name;
   final String email;
-  final String? phone; // Made nullable as Google might not provide it
+  final String? phone;
   final int age;
   final String gender;
-  final List<String> hobbies; // Renamed from interests for consistency
-  final String? profilePicUrl; // Stores the URL after upload
-  final List<String> photoUrls; // Stores URLs after upload
+  final List<String> hobbies;
+  final String? profilePicUrl;
+  final List<String> photoUrls;
   final String? sect;
-  final String? appearance; // hijab/beard
+  final String? appearance;
   final String? maritalStatus;
   final String? prayerLevel;
   final String? religion;
-  final int? height; // Store as number (e.g., cm)
+  final int? height;
   final String? city;
   final String? country;
   final String? profession;
   final String? education;
   final String? familyInfo;
-  final Map<String, dynamic>
-  preferences; // e.g., {'ageRange': [25, 30], 'prefsSect': ['Sunni']}
+  final Map<String, dynamic> preferences;
   final Timestamp createdAt;
   final bool isProfileComplete;
 
@@ -52,7 +51,6 @@ class UserModel {
     required this.isProfileComplete,
   });
 
-  // --- toMap: Dart object -> Map (for sending to Firebase) ---
   Map<String, dynamic> toMap() {
     return {
       'uid': uid,
@@ -66,7 +64,7 @@ class UserModel {
       'photoUrls': photoUrls,
       'sect': sect,
       'appearance': appearance,
-      'maritalStatus' : maritalStatus,
+      'maritalStatus': maritalStatus,
       'prayerLevel': prayerLevel,
       'religion': religion,
       'height': height,
@@ -81,7 +79,6 @@ class UserModel {
     };
   }
 
-  // --- fromMap: Map (from Firebase) -> Dart object ---
   factory UserModel.fromMap(Map<String, dynamic> map) {
     return UserModel(
       uid: map['uid'] as String,
@@ -90,14 +87,12 @@ class UserModel {
       phone: map['phone'] as String?,
       age: map['age'] as int,
       gender: map['gender'] as String,
-      hobbies: List<String>.from(map['hobbies'] ?? []), // Handle potential null
+      hobbies: List<String>.from(map['hobbies'] ?? []),
       profilePicUrl: map['profilePicUrl'] as String?,
-      photoUrls: List<String>.from(
-        map['photoUrls'] ?? [],
-      ), // Handle potential null
+      photoUrls: List<String>.from(map['photoUrls'] ?? []),
       sect: map['sect'] as String?,
       appearance: map['appearance'] as String?,
-      maritalStatus : map['maritalStatus'] as String?,
+      maritalStatus: map['maritalStatus'] as String?,
       prayerLevel: map['prayerLevel'] as String?,
       religion: map['religion'] as String?,
       height: map['height'] as int?,
@@ -106,13 +101,11 @@ class UserModel {
       profession: map['profession'] as String?,
       education: map['education'] as String?,
       familyInfo: map['familyInfo'] as String?,
-      preferences: Map<String, dynamic>.from(
-        map['preferences'] ?? {},
-      ), // Handle potential null
-      // Handle potential null or incorrect type for Timestamp
+      preferences: Map<String, dynamic>.from(map['preferences'] ?? {}),
+
       createdAt: map['createdAt'] is Timestamp
           ? map['createdAt'] as Timestamp
-          : Timestamp.now(), // Default if missing/invalid
+          : Timestamp.now(),
       isProfileComplete: map['isProfileComplete'] as bool? ?? false,
     );
   }

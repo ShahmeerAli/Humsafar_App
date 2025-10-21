@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:hamsafar/viewmodels/onboarding_viewmodel.dart';
 import 'package:hamsafar/screens/onboarding/marital_status_screen.dart';
 
-// --- Color Constants ---
+
 const Color kSplashBackground = Color(0xfffadede);
 const Color kPrimaryPink = Color(0xFFFF5069);
 const Color kAccentPink = Color(0xFFFF8A9B);
@@ -19,7 +19,7 @@ class PreferencesScreen extends StatefulWidget {
 
 class _PreferencesScreenState extends State<PreferencesScreen>
     with SingleTickerProviderStateMixin {
-  // --- State & Animation ---
+  
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
   bool _isLoading = false;
@@ -27,7 +27,7 @@ class _PreferencesScreenState extends State<PreferencesScreen>
   late List<String> _selectedMaritalStatus;
   late List<String> _selectedSect;
 
-  // Options
+  
   final List<String> _maritalStatusOptions = [
     'Never Married',
     'Divorced',
@@ -52,7 +52,7 @@ class _PreferencesScreenState extends State<PreferencesScreen>
       viewModel.preferences['prefsSect'] as List<dynamic>? ?? [],
     );
 
-    // Animation
+    
     _animationController = AnimationController(
       duration: const Duration(milliseconds: 600),
       vsync: this,
@@ -70,7 +70,7 @@ class _PreferencesScreenState extends State<PreferencesScreen>
     super.dispose();
   }
 
-  // --- Submit Logic (Renamed to _handleContinue) ---
+  
   void _handleContinue() {
     if (_selectedMaritalStatus.isEmpty || _selectedSect.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -97,13 +97,13 @@ class _PreferencesScreenState extends State<PreferencesScreen>
       newSect: _selectedSect,
     );
 
-    // Navigate to MaritalStatusScreen
+    
     Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => const MaritalStatusScreen()),
     );
 
-    // Reset loading state in case user navigates back
+    
     if (mounted) {
       Future.delayed(const Duration(milliseconds: 500), () {
         if (mounted)
@@ -126,14 +126,14 @@ class _PreferencesScreenState extends State<PreferencesScreen>
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      // --- Use SafeArea -> Padding -> Column ---
+      
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // --- 1. Progress Indicator ---
+              
               Container(
                 height: 8,
                 decoration: BoxDecoration(
@@ -142,7 +142,7 @@ class _PreferencesScreenState extends State<PreferencesScreen>
                 ),
                 child: FractionallySizedBox(
                   alignment: Alignment.centerLeft,
-                  widthFactor: 0.9, // Step 9 / 10
+                  widthFactor: 0.9, 
                   child: Container(
                     decoration: BoxDecoration(
                       color: kPrimaryPink,
@@ -153,7 +153,7 @@ class _PreferencesScreenState extends State<PreferencesScreen>
               ),
               const SizedBox(height: 40),
 
-              // --- 2. Header Icon ---
+              
               Center(
                 child: Container(
                   width: 100,
@@ -182,7 +182,7 @@ class _PreferencesScreenState extends State<PreferencesScreen>
               ),
               const SizedBox(height: 24),
 
-              // --- 3. Titles ---
+              
               const Text(
                 'Partner Preferences',
                 style: TextStyle(
@@ -193,7 +193,7 @@ class _PreferencesScreenState extends State<PreferencesScreen>
               ),
               const SizedBox(height: 8),
               Text(
-                'Tell us what you\'re looking for in a partner', // Tweaked subtitle
+                'Tell us what you\'re looking for in a partner', 
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 15,
@@ -203,7 +203,7 @@ class _PreferencesScreenState extends State<PreferencesScreen>
               ),
               const SizedBox(height: 30),
 
-              // --- 4. Scrolling Content ---
+              
               Expanded(
                 child: FadeTransition(
                   opacity: _fadeAnimation,
@@ -211,7 +211,7 @@ class _PreferencesScreenState extends State<PreferencesScreen>
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     child: Column(
                       children: [
-                        // --- Age Range Section ---
+                        
                         _buildSectionCard(
                           icon: Icons.calendar_today,
                           title: 'Age Range',
@@ -223,8 +223,8 @@ class _PreferencesScreenState extends State<PreferencesScreen>
                               RangeSlider(
                                 values: _ageRange,
                                 min: 18,
-                                max: 60, // Expanded range
-                                divisions: 42, // (60 - 18)
+                                max: 60, 
+                                divisions: 42, 
                                 activeColor: kPrimaryPink,
                                 inactiveColor: kPrimaryPink.withOpacity(0.2),
                                 labels: RangeLabels(
@@ -242,9 +242,9 @@ class _PreferencesScreenState extends State<PreferencesScreen>
                         ),
                         const SizedBox(height: 20),
 
-                        // --- Marital Status Section ---
+                        
                         _buildSectionCard(
-                          icon: Icons.favorite_border, // Using different icon
+                          icon: Icons.favorite_border, 
                           title: 'Marital Status',
                           subtitle: _selectedMaritalStatus.isEmpty
                               ? 'Select preferred status'
@@ -253,7 +253,7 @@ class _PreferencesScreenState extends State<PreferencesScreen>
                             padding: const EdgeInsets.only(top: 12),
                             child: Wrap(
                               spacing: 8,
-                              runSpacing: 0, // Reduced runSpacing
+                              runSpacing: 0, 
                               children: _maritalStatusOptions.map((status) {
                                 final isSelected = _selectedMaritalStatus
                                     .contains(status);
@@ -296,9 +296,9 @@ class _PreferencesScreenState extends State<PreferencesScreen>
                         ),
                         const SizedBox(height: 20),
 
-                        // --- Sect Section ---
+                        
                         _buildSectionCard(
-                          icon: Icons.mosque_outlined, // Using different icon
+                          icon: Icons.mosque_outlined, 
                           title: 'Sect',
                           subtitle: _selectedSect.isEmpty
                               ? 'Select preferred sects'
@@ -353,18 +353,18 @@ class _PreferencesScreenState extends State<PreferencesScreen>
                 ),
               ),
 
-              // --- End Scrolling Content ---
-              const SizedBox(height: 20), // Space above button
-              // --- 5. Continue Button ---
+              
+              const SizedBox(height: 20), 
+              
               SizedBox(
                 width: 250,
                 height: 56,
                 child: ElevatedButton(
                   onPressed: _isLoading
                       ? null
-                      : _handleContinue, // Use renamed function
+                      : _handleContinue, 
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: kPrimaryPink, // Solid style
+                    backgroundColor: kPrimaryPink, 
                     foregroundColor: Colors.white,
                     disabledBackgroundColor: kAccentPink.withOpacity(0.5),
                     shape: RoundedRectangleBorder(
@@ -383,7 +383,7 @@ class _PreferencesScreenState extends State<PreferencesScreen>
                           ),
                         )
                       : const Text(
-                          // Use "Continue"
+                          
                           'Continue',
                           style: TextStyle(
                             fontSize: 18,
@@ -393,7 +393,7 @@ class _PreferencesScreenState extends State<PreferencesScreen>
                         ),
                 ),
               ),
-              const SizedBox(height: 40), // Bottom padding
+              const SizedBox(height: 40), 
             ],
           ),
         ),
@@ -401,7 +401,7 @@ class _PreferencesScreenState extends State<PreferencesScreen>
     );
   }
 
-  // --- Teammate's Helper Widget (Unchanged and Good) ---
+  
   Widget _buildSectionCard({
     required IconData icon,
     required String title,

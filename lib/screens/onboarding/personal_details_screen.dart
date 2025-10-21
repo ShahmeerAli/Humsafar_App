@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart'; // For TextInputFormatters
+import 'package:flutter/services.dart'; 
 import 'package:provider/provider.dart';
 import 'package:hamsafar/viewmodels/onboarding_viewmodel.dart';
 import 'package:hamsafar/screens/onboarding/family_bio_screen.dart';
 
-// --- Color Constants ---
+
 const Color kSplashBackground = Color(0xfffadede);
 const Color kPrimaryPink = Color(0xFFFF5069);
 const Color kAccentPink = Color(0xFFFF8A9B);
@@ -22,7 +22,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
   final _formKey = GlobalKey<FormState>();
   bool _isLoading = false;
 
-  // Controllers & State
+  
   late TextEditingController _heightController;
   late TextEditingController _cityController;
   late TextEditingController _countryController;
@@ -59,7 +59,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
     super.dispose();
   }
 
-  // --- Submit Logic (Unchanged) ---
+  
   void _handleNext() {
     if (_formKey.currentState!.validate()) {
       setState(() {
@@ -87,7 +87,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: kSplashBackground,
-      resizeToAvoidBottomInset: true, // Ensures keyboard pushes content up
+      resizeToAvoidBottomInset: true, 
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -96,7 +96,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      // --- SIMPLE LAYOUT: SingleChildScrollView -> Padding -> Form -> Column ---
+      
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 0),
@@ -104,9 +104,9 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
             key: _formKey,
             child: Column(
               crossAxisAlignment:
-                  CrossAxisAlignment.center, // Center all content
+                  CrossAxisAlignment.center, 
               children: [
-                // --- 1. Progress Indicator ---
+                
                 Container(
                   height: 8,
                   decoration: BoxDecoration(
@@ -115,7 +115,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
                   ),
                   child: FractionallySizedBox(
                     alignment: Alignment.centerLeft,
-                    widthFactor: 0.7, // Step 7 / 10
+                    widthFactor: 0.7, 
                     child: Container(
                       decoration: BoxDecoration(
                         color: kPrimaryPink,
@@ -126,7 +126,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
                 ),
                 const SizedBox(height: 40),
 
-                // --- 2. Header Icon (Consistent with NameEmailPhoneScreen) ---
+                
                 Container(
                   width: 100,
                   height: 100,
@@ -153,7 +153,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
                 ),
                 const SizedBox(height: 24),
 
-                // --- 3. Titles (Consistent) ---
+                
                 const Text(
                   'Personal Details',
                   style: TextStyle(
@@ -174,7 +174,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
                 ),
                 const SizedBox(height: 40),
 
-                // --- 4. Form Fields ---
+                
                 TextFormField(
                   controller: _heightController,
                   enabled: !_isLoading,
@@ -255,7 +255,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
                   decoration: _inputDecoration(
                     label: 'Education',
                     hint:
-                        'Select your education level', // Hint is not shown when label is present, but good practice
+                        'Select your education level', 
                     icon: Icons.school_outlined,
                   ),
                   items: _educationOptions.map((String value) {
@@ -277,8 +277,8 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
                     return null;
                   },
                 ),
-                const SizedBox(height: 40), // Space above button
-                // --- 5. Continue Button (Consistent) ---
+                const SizedBox(height: 40), 
+                
                 SizedBox(
                   width: 250,
                   height: 56,
@@ -313,7 +313,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
                           ),
                   ),
                 ),
-                const SizedBox(height: 40), // Bottom padding
+                const SizedBox(height: 40), 
               ],
             ),
           ),
@@ -322,7 +322,7 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
     );
   }
 
-  // --- Helper function copied from NameEmailPhoneScreen ---
+  
   InputDecoration _inputDecoration({
     required String label,
     required String hint,
