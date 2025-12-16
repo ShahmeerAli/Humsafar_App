@@ -5,8 +5,7 @@ import '../models/message_model.dart';
 class ChatService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  // 1. Get Chats (Inbox Stream)
-  // Listening to matches collection where users contains currentUserId [cite: 168]
+ 
   Stream<List<MatchModel>> getMatchesStream(String currentUserId) {
     return _firestore
         .collection('matches')
@@ -20,8 +19,6 @@ class ChatService {
     });
   }
 
-  // 2. Get Messages (Chat Room Stream)
-  // Listening to matches/{matchId}/messages ordered by timestamp [cite: 169]
   Stream<List<MessageModel>> getMessagesStream(String matchId) {
     return _firestore
         .collection('matches')
@@ -31,24 +28,22 @@ class ChatService {
         .snapshots()
         .map((snapshot) {
       return snapshot.docs.map((doc) {
-        // UPDATED: Passing doc.id so we can delete specific messages later
+        
         return MessageModel.fromMap(doc.data(), doc.id);
       }).toList();
     });
   }
 
-  // 3. Send Message
-  // Add doc to messages subcollection AND update lastMessage in main matches doc [cite: 170]
   Future<void> sendMessage(String matchId, MessageModel message) async {
     try {
-      // A. Add the message to the subcollection
+    
       await _firestore
           .collection('matches')
           .doc(matchId)
           .collection('messages')
           .add(message.toMap());
 
-      // B. Update the parent match document (for the Inbox view)
+      
       await _firestore.collection('matches').doc(matchId).update({
         'lastMessage': message.text,
         'lastMessageTime': message.timestamp,
@@ -58,11 +53,9 @@ class ChatService {
     }
   }
 
-  // 4. Mark Messages as Read (The "Seen" Logic)
-  // Simplified logic to avoid "Composite Index" errors by filtering locally
   Future<void> markMessagesAsRead(String matchId, String currentUserId) async {
     try {
-      // Get ALL unread messages
+   
       final querySnapshot = await _firestore
           .collection('matches')
           .doc(matchId)
@@ -77,7 +70,7 @@ class ChatService {
 
       for (var doc in querySnapshot.docs) {
         final data = doc.data();
-        // Only mark as read if *I* didn't send it (so I don't read my own msg)
+    
         if (data['senderId'] != currentUserId) {
           batch.update(doc.reference, {'isRead': true});
           hasUpdates = true;
@@ -92,7 +85,7 @@ class ChatService {
     }
   }
 
-  // 5. Delete Message
+
   Future<void> deleteMessage(String matchId, String messageId) async {
     try {
       await _firestore
