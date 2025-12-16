@@ -1,16 +1,33 @@
-# hamsafar
+Add your Firebase conifuration rest everything is fine
 
-A new Flutter project.
+Dependencies:
 
-## Getting Started
+  intl: ^0.20.2
 
-This project is a starting point for a Flutter application.
+  # FIREBASE (Latest Versions)
+  firebase_core: ^4.2.1
+  firebase_auth: ^6.1.2
+  cloud_firestore: ^6.1.0
+  firebase_storage: ^13.0.4
+  google_sign_in: ^6.2.1
 
-A few resources to get you started if this is your first Flutter project:
+  # UI PACKAGES
+  image_picker: ^1.1.2
+  cached_network_image: ^3.3.1
+  flutter_card_swiper: ^7.1.0
+  
+  # shameer
+  camera: ^0.11.2 
+  google_mlkit_face_detection: ^0.13.1 
+  permission_handler: ^12.0.1 
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+  crypto: ^3.0.3 
+  flutter_stripe: ^12.1.1 
+  dio: ^5.9.0 
+  meta: ^1.16.0
+  http: ^1.6.0
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+
+  
+
+
