@@ -192,12 +192,14 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
                     icon: Icons.height,
                   ),
                   validator: (value) {
-                    if (value == null || value.trim().isEmpty)
+                    if (value == null || value.trim().isEmpty) {
                       return 'Please enter your height';
+                    }
                     final height = double.tryParse(value);
                     if (height == null) return 'Please enter a valid number';
-                    if (height < 100 || height > 250)
+                    if (height < 100 || height > 250) {
                       return 'Please enter a realistic height (100-250 cm)';
+                    }
                     return null;
                   },
                 ),
@@ -212,8 +214,9 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
                     icon: Icons.location_city,
                   ),
                   validator: (value) {
-                    if (value == null || value.trim().isEmpty)
+                    if (value == null || value.trim().isEmpty) {
                       return 'Please enter your city';
+                    }
                     return null;
                   },
                 ),
@@ -228,8 +231,9 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
                     icon: Icons.flag_outlined,
                   ),
                   validator: (value) {
-                    if (value == null || value.trim().isEmpty)
+                    if (value == null || value.trim().isEmpty) {
                       return 'Please enter your country';
+                    }
                     return null;
                   },
                 ),
@@ -244,14 +248,15 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
                     icon: Icons.work_outline,
                   ),
                   validator: (value) {
-                    if (value == null || value.trim().isEmpty)
+                    if (value == null || value.trim().isEmpty) {
                       return 'Please enter your profession';
+                    }
                     return null;
                   },
                 ),
                 const SizedBox(height: 20),
                 DropdownButtonFormField<String>(
-                  value: _selectedEducation,
+                  initialValue: _selectedEducation,
                   decoration: _inputDecoration(
                     label: 'Education',
                     hint:
@@ -272,8 +277,9 @@ class _PersonalDetailsScreenState extends State<PersonalDetailsScreen> {
                           });
                         },
                   validator: (value) {
-                    if (value == null || value.isEmpty)
+                    if (value == null || value.isEmpty) {
                       return 'Please select your education level';
+                    }
                     return null;
                   },
                 ),

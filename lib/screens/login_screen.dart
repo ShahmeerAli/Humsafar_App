@@ -195,7 +195,12 @@ class _ContinueWithGoogleScreenState extends State<ContinueWithGoogleScreen> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.grey.shade600,
+                                    color: const Color.fromARGB(
+                                      255,
+                                      255,
+                                      255,
+                                      255,
+                                    ),
                                     height: 1.4,
                                   ),
                                 ),

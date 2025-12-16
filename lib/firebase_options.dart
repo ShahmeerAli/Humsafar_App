@@ -52,7 +52,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyCYAa_UnvlyoKNZf8ANDnuEJvflagAwv_c',
-    appId: '1:473710083163:android:2ed9d2425302ecba63137e',
+    appId: '1:473710083163:android:644393ccca010f7463137e',
     messagingSenderId: '473710083163',
     projectId: 'hamsafar-de14a',
     storageBucket: 'hamsafar-de14a.firebasestorage.app',
@@ -89,4 +89,5 @@ class DefaultFirebaseOptions {
     storageBucket: 'hamsafar-de14a.firebasestorage.app',
     measurementId: 'G-0VBCWSGLHK',
   );
+
 }

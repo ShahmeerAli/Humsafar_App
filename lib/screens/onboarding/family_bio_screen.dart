@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:hamsafar/viewmodels/onboarding_viewmodel.dart';
-import 'package:hamsafar/screens/onboarding/preferences_screen.dart';
+import 'package:hamsafar/screens/onboarding/marital_status_screen.dart';
 
 
 const Color kSplashBackground = Color(0xfffadede);
@@ -48,7 +48,7 @@ class _FamilyBioScreenState extends State<FamilyBioScreen> {
       onboardingViewModel.updateFamilyBio(_bioController.text.trim());
       Navigator.push(
         context,
-        MaterialPageRoute(builder: (context) => const PreferencesScreen()),
+        MaterialPageRoute(builder: (context) => const MaritalStatusScreen()),
       );
     }
   }

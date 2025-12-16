@@ -160,7 +160,7 @@ class _ImageSelectionScreenState extends State<ImageSelectionScreen> {
               ),
               child: FractionallySizedBox(
                 alignment: Alignment.centerLeft,
-                widthFactor: 0.5, 
+                widthFactor: 0.7, 
                 child: Container(
                   decoration: BoxDecoration(
                     color: kPrimaryPink,
@@ -269,7 +269,7 @@ class _ImageSelectionScreenState extends State<ImageSelectionScreen> {
               width: double.infinity, 
               height: 56,
               child: ElevatedButton(
-                onPressed: _isLoading || !canContinue ? null : _handleContinue,
+                onPressed: !canContinue ? null : _handleContinue,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: kPrimaryPink,
                   foregroundColor: Colors.white,
@@ -285,16 +285,7 @@ class _ImageSelectionScreenState extends State<ImageSelectionScreen> {
                   elevation: _isLoading ? 0 : 5,
                   shadowColor: kShadowColor,
                 ),
-                child: _isLoading
-                    ? const SizedBox(
-                        height: 24,
-                        width: 24,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2.5,
-                          color: Colors.white,
-                        ),
-                      )
-                    : const Text(
+                child: const Text(
                         'Continue',
                         style: TextStyle(
                           fontSize: 18,

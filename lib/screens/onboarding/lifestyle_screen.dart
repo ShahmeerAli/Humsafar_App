@@ -130,8 +130,8 @@ class _LifestyleScreenState extends State<LifestyleScreen> {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: FractionallySizedBox(
-                  alignment: Alignment.centerLeft,
-                  widthFactor: 0.6,
+                  alignment: Alignment.topLeft,
+                  widthFactor: 0.8,
                   child: Container(
                     decoration: BoxDecoration(
                       color: kPrimaryPink,
@@ -318,7 +318,7 @@ class _LifestyleScreenState extends State<LifestyleScreen> {
         ),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
-          value: value,
+          initialValue: value,
           decoration: InputDecoration(
             hintText: hint,
             prefixIcon: Icon(icon, color: kPrimaryPink),

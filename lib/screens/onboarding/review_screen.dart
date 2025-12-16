@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:hamsafar/viewmodels/onboarding_viewmodel.dart';
 import 'package:hamsafar/models/user_model.dart';
-
+import 'face_detection_screen.dart';
 
 const Color kSplashBackground = Color(0xfffadede);
 const Color kPrimaryPink = Color(0xFFFF5069);
@@ -21,27 +22,44 @@ class ReviewScreen extends StatefulWidget {
 
 class _ReviewScreenState extends State<ReviewScreen> {
   bool _isLoading = false;
+  bool _isVerified = false; // Tracks if face detection passed
 
-  
   Future<void> _handleSubmitProfile() async {
     setState(() {
       _isLoading = true;
     });
+
     final viewModel = Provider.of<OnboardingViewModel>(context, listen: false);
     final user = FirebaseAuth.instance.currentUser;
+
     if (user == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Error: Not logged in!')));
-      if (mounted)
-        setState(() {
-          _isLoading = false;
-        });
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Error: Not logged in!')));
+      setState(() => _isLoading = false);
       return;
     }
+
     try {
-      String? profilePicUrl = null; 
-      List<String> otherImageUrls = []; 
+      // 1. Upload Images to Storage
+      final storageRef = FirebaseStorage.instance.ref();
+      String? profilePicUrl;
+      List<String> otherImageUrls = [];
+
+      if (viewModel.profilePic != null) {
+        final profileRef = storageRef.child('user_images/${user.uid}/profile.jpg');
+        await profileRef.putFile(viewModel.profilePic!);
+        profilePicUrl = await profileRef.getDownloadURL();
+      }
+
+      for (int i = 0; i < viewModel.otherImages.length; i++) {
+        final String timestamp = DateTime.now().millisecondsSinceEpoch.toString();
+        final otherRef = storageRef.child('user_images/${user.uid}/other_${i}_$timestamp.jpg');
+        await otherRef.putFile(viewModel.otherImages[i]);
+        String url = await otherRef.getDownloadURL();
+        otherImageUrls.add(url);
+      }
+
+      // 2. Create User Model
       UserModel finalProfile = UserModel(
         uid: user.uid,
         name: viewModel.name ?? 'N/A',
@@ -49,14 +67,14 @@ class _ReviewScreenState extends State<ReviewScreen> {
         phone: viewModel.phone,
         age: viewModel.age,
         gender: viewModel.gender ?? 'N/A',
-        religion: viewModel.religion ?? 'N/A',
+        hobbies: viewModel.hobbies,
+        profilePicUrl: profilePicUrl,
+        photoUrls: otherImageUrls,
         sect: viewModel.sect ?? 'N/A',
+        appearance: viewModel.appearance ?? 'N/A',
         maritalStatus: viewModel.maritalStatus ?? 'N/A',
         prayerLevel: viewModel.prayerLevel ?? 'N/A',
-        appearance: viewModel.appearance ?? 'N/A',
-        familyInfo: viewModel.familyInfo ?? 'N/A',
-        hobbies: viewModel.hobbies,
-        preferences: viewModel.preferences,
+        religion: viewModel.religion ?? 'N/A',
         height: (viewModel.height != null && viewModel.height!.isNotEmpty)
             ? int.tryParse(viewModel.height!)
             : null,
@@ -64,15 +82,26 @@ class _ReviewScreenState extends State<ReviewScreen> {
         country: viewModel.country ?? 'N/A',
         profession: viewModel.profession ?? 'N/A',
         education: viewModel.education ?? 'N/A',
-        profilePicUrl: profilePicUrl,
-        photoUrls: otherImageUrls,
+        bio: viewModel.familyInfo, 
+        familyInfo: viewModel.familyInfo ?? 'N/A',
         createdAt: Timestamp.now(),
         isProfileComplete: true,
+        
+        // Save Verification Status
+        isVerified: _isVerified, 
+        
+        // Initialize Empty Lists
+        likedBy: [], 
+        matches: [],
+        isPhotosBlurred: false,
       );
+
+      // 3. Save to Firestore
       await FirebaseFirestore.instance
           .collection('users')
           .doc(user.uid)
           .set(finalProfile.toMap());
+
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -97,14 +126,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
       }
     }
   }
-  
 
   @override
   Widget build(BuildContext context) {
     final viewModel = Provider.of<OnboardingViewModel>(context, listen: false);
-    final prefsAgeRange = viewModel.prefsAgeRangeDisplay;
-    final prefsMaritalStatus = viewModel.prefsMaritalStatusDisplay;
-    final prefsSect = viewModel.prefsSectDisplay;
 
     return Scaffold(
       backgroundColor: kSplashBackground,
@@ -121,14 +146,12 @@ class _ReviewScreenState extends State<ReviewScreen> {
         ),
         centerTitle: true,
       ),
-      
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              
               Container(
                 height: 8,
                 decoration: BoxDecoration(
@@ -137,7 +160,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 ),
                 child: FractionallySizedBox(
                   alignment: Alignment.centerLeft,
-                  widthFactor: 1.0, 
+                  widthFactor: 1.0,
                   child: Container(
                     decoration: BoxDecoration(
                       color: kPrimaryPink,
@@ -146,10 +169,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 24), 
-              
+              const SizedBox(height: 24),
               const Text(
-                'Ready to Go?', 
+                'Ready to Go?',
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w700,
@@ -158,7 +180,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Please review your details one last time.', 
+                'Please verify your identity to proceed.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 15,
@@ -167,198 +189,91 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 ),
               ),
               const SizedBox(height: 24),
-
               
               Expanded(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.only(
-                    top: 10,
-                    bottom: 20,
-                  ), 
+                  padding: const EdgeInsets.only(top: 10, bottom: 20),
                   child: Column(
                     children: [
-                      
-                      Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: LinearGradient(
-                            colors: [
-                              kPrimaryPink.withOpacity(0.8),
-                              kPrimaryPink,
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: kShadowColor,
-                              blurRadius: 20,
-                              offset: const Offset(0, 10),
-                            ),
-                          ],
-                        ),
-                        child: const Icon(
-                          Icons.check_circle_outline,
-                          size: 50,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(height: 30),
-
+                      // --- EXISTING PROFILE SUMMARY ---
                       _buildSection('Basic Information', [
                         _buildInfoRow('Name', viewModel.name ?? 'N/A'),
-                        _buildInfoRow('Email', viewModel.email ?? 'N/A'),
-                        _buildInfoRow('Phone', viewModel.phone ?? 'N/A'),
                         _buildInfoRow('Age', viewModel.ageDisplay),
-                        _buildInfoRow('Gender', viewModel.gender ?? 'N/A'),
                       ]),
                       const SizedBox(height: 20),
-
-                      _buildSection('Lifestyle', [
-                        _buildInfoRow('Religion', viewModel.religionDisplay),
-                        _buildInfoRow('Sect', viewModel.sectDisplay),
-                        _buildInfoRow(
-                          'Prayer Level',
-                          viewModel.prayerLevelDisplay,
-                        ),
-                        _buildInfoRow(
-                          _getAppearanceLabel(context),
-                          viewModel.appearanceDisplay,
-                        ),
-                      ]),
-                      const SizedBox(height: 20),
-
-                      _buildSection('Personal Details', [
-                        _buildInfoRow(
-                          'Height',
-                          viewModel.heightDisplay +
-                              ((viewModel.height != null &&
-                                      viewModel.height!.isNotEmpty)
-                                  ? ' cm'
-                                  : ''),
-                        ),
-                        _buildInfoRow('City', viewModel.cityDisplay),
-                        _buildInfoRow('Country', viewModel.countryDisplay),
-                        _buildInfoRow(
-                          'Profession',
-                          viewModel.professionDisplay,
-                        ),
-                        _buildInfoRow('Education', viewModel.educationDisplay),
-                      ]),
-                      const SizedBox(height: 20),
-
-                      _buildSection('Family & Bio', [
-                        _buildInfoRow(
-                          'Info',
-                          viewModel.familyInfoDisplay,
-                          isMultiLine: true,
-                        ),
-                      ]),
-                      const SizedBox(height: 20),
-
-                      _buildSection('Hobbies', [
-                        _buildInfoRow(
-                          'Interests',
-                          viewModel.hobbiesDisplay,
-                          isMultiLine: true,
-                        ),
-                      ]),
-                      const SizedBox(height: 20),
-
-                      _buildSection('Photos', [
-                        if (viewModel.profilePic != null)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 10.0),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const SizedBox(
-                                  width: 120,
-                                  child: Text(
-                                    "Profile Pic:",
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ),
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(8),
-                                  child: Image.file(
-                                    viewModel.profilePic!,
-                                    width: 60,
-                                    height: 60,
-                                    fit: BoxFit.cover,
-                                  ),
-                                ),
-                              ],
-                            ),
+                      
+                      // --- VERIFICATION SECTION ---
+                      if (!_isVerified)
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: Colors.red.withOpacity(0.1),
+                            border: Border.all(color: Colors.redAccent),
+                            borderRadius: BorderRadius.circular(15),
                           ),
-                        if (viewModel.otherImages.isNotEmpty)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 5.0),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const SizedBox(
-                                  width: 120,
-                                  child: Text(
-                                    "Other Pics:",
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
+                          child: Column(
+                            children: [
+                              const Icon(Icons.gpp_bad_rounded, size: 40, color: Colors.redAccent),
+                              const SizedBox(height: 10),
+                              const Text(
+                                "Identity Not Verified",
+                                style: TextStyle(fontWeight: FontWeight.bold, color: Colors.redAccent),
+                              ),
+                              const SizedBox(height: 15),
+                              ElevatedButton(
+                                onPressed: () async {
+                                  final result = await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(builder: (_) => const FaceDetectionScreen()),
+                                  );
+                                  if (result == true) {
+                                    setState(() => _isVerified = true);
+                                    // ignore: use_build_context_synchronously
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(content: Text("Verification Successful!")),
+                                    );
+                                  }
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.redAccent,
+                                  foregroundColor: Colors.white,
                                 ),
-                                Expanded(
-                                  child: Wrap(
-                                    spacing: 8,
-                                    runSpacing: 8,
-                                    children: viewModel.otherImages
-                                        .map(
-                                          (file) => ClipRRect(
-                                            borderRadius: BorderRadius.circular(
-                                              8,
-                                            ),
-                                            child: Image.file(
-                                              file,
-                                              width: 60,
-                                              height: 60,
-                                              fit: BoxFit.cover,
-                                            ),
-                                          ),
-                                        )
-                                        .toList(),
-                                  ),
-                                ),
-                              ],
-                            ),
+                                child: const Text("Verify Identity Now"),
+                              )
+                            ],
                           ),
-                      ]),
-                      const SizedBox(height: 20),
-
-                      _buildSection('Partner Preferences', [
-                        _buildInfoRow('Age Range', prefsAgeRange),
-                        _buildInfoRow(
-                          'Marital Status',
-                          prefsMaritalStatus,
-                          isMultiLine: true,
+                        )
+                      else
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(15),
+                          decoration: BoxDecoration(
+                            color: Colors.green.withOpacity(0.1),
+                            border: Border.all(color: Colors.green),
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          child: const Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.verified, color: Colors.green),
+                              SizedBox(width: 10),
+                              Text("Identity Verified", style: TextStyle(fontWeight: FontWeight.bold, color: Colors.green)),
+                            ],
+                          ),
                         ),
-                        _buildInfoRow('Sect', prefsSect, isMultiLine: true),
-                      ]),
                     ],
                   ),
                 ),
               ),
-
+              const SizedBox(height: 20),
               
-              const SizedBox(height: 20), 
-              
+              // --- COMPLETE PROFILE BUTTON ---
               SizedBox(
                 width: 250,
                 height: 56,
                 child: ElevatedButton(
-                  onPressed: _isLoading ? null : _handleSubmitProfile,
+                  onPressed: (_isLoading || !_isVerified) ? null : _handleSubmitProfile,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: kPrimaryPink,
                     foregroundColor: Colors.white,
@@ -378,9 +293,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
                             color: Colors.white,
                           ),
                         )
-                      : const Text(
-                          'Complete Profile',
-                          style: TextStyle(
+                      : Text(
+                          !_isVerified ? 'Verify First' : 'Complete Profile',
+                          style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w600,
                             letterSpacing: 0.5,
@@ -388,7 +303,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                         ),
                 ),
               ),
-              const SizedBox(height: 40), 
+              const SizedBox(height: 40),
             ],
           ),
         ),
@@ -396,7 +311,6 @@ class _ReviewScreenState extends State<ReviewScreen> {
     );
   }
 
-  
   Widget _buildSection(String title, List<Widget> children) {
     return Container(
       width: double.infinity,
@@ -404,25 +318,11 @@ class _ReviewScreenState extends State<ReviewScreen> {
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.8),
         borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: kPrimaryPink,
-            ),
-          ),
+          Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: kPrimaryPink)),
           const Divider(height: 24, thickness: 0.5),
           ...children,
         ],
@@ -430,52 +330,15 @@ class _ReviewScreenState extends State<ReviewScreen> {
     );
   }
 
-  
-  Widget _buildInfoRow(String label, String value, {bool isMultiLine = false}) {
+  Widget _buildInfoRow(String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: 110, 
-            child: Text(
-              '$label:',
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: Colors.black87,
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              value.isEmpty ? 'Not specified' : value,
-              
-              maxLines: isMultiLine ? 10 : 1, 
-              overflow: isMultiLine
-                  ? TextOverflow.clip
-                  : TextOverflow.ellipsis, 
-              
-              style: TextStyle(
-                fontSize: 14,
-                color: value.isEmpty ? Colors.grey.shade500 : Colors.black54,
-                height: isMultiLine ? 1.4 : 1.0,
-              ),
-            ),
-          ),
+          SizedBox(width: 110, child: Text('$label:', style: const TextStyle(fontWeight: FontWeight.w600))),
+          Expanded(child: Text(value.isEmpty ? 'Not specified' : value)),
         ],
       ),
     );
-  }
-  
-
-  String _getAppearanceLabel(BuildContext context) {
-    final gender = Provider.of<OnboardingViewModel>(
-      context,
-      listen: false,
-    ).gender;
-    return gender?.toLowerCase() == 'male' ? 'Beard' : 'Hijab/Niqab';
   }
 }

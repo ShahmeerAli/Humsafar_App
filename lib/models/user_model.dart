@@ -20,10 +20,14 @@ class UserModel {
   final String? country;
   final String? profession;
   final String? education;
+  final String? bio;
+  final bool isPhotosBlurred;
   final String? familyInfo;
-  final Map<String, dynamic> preferences;
   final Timestamp createdAt;
   final bool isProfileComplete;
+  final List<String> likedBy;
+  final List<String> matches;
+  final bool isVerified;
 
   UserModel({
     required this.uid,
@@ -45,10 +49,14 @@ class UserModel {
     this.country,
     this.profession,
     this.education,
+    this.bio,
+    required this.isPhotosBlurred,
     this.familyInfo,
-    required this.preferences,
     required this.createdAt,
     required this.isProfileComplete,
+    required this.likedBy,
+    required this.matches,
+    this.isVerified = false,
   });
 
   Map<String, dynamic> toMap() {
@@ -72,21 +80,30 @@ class UserModel {
       'country': country,
       'profession': profession,
       'education': education,
+      'bio': bio,
+      'isPhotosBlurred': isPhotosBlurred,
       'familyInfo': familyInfo,
-      'preferences': preferences,
       'createdAt': createdAt,
       'isProfileComplete': isProfileComplete,
+      'likedBy': likedBy,
+      'matches': matches,
+      'isVerified': isVerified,
     };
   }
 
   factory UserModel.fromMap(Map<String, dynamic> map) {
     return UserModel(
-      uid: map['uid'] as String,
-      name: map['name'] as String,
-      email: map['email'] as String,
+      uid: map['uid'] as String? ?? '', // Added safety fallback
+      name: map['name'] as String? ?? 'Unknown',
+      email: map['email'] as String? ?? '',
       phone: map['phone'] as String?,
-      age: map['age'] as int,
-      gender: map['gender'] as String,
+
+      // Safety: Handle if age is stored as String '25' or int 25
+      age: map['age'] is int
+          ? map['age'] as int
+          : int.tryParse(map['age'].toString()) ?? 18,
+
+      gender: map['gender'] as String? ?? 'Other',
       hobbies: List<String>.from(map['hobbies'] ?? []),
       profilePicUrl: map['profilePicUrl'] as String?,
       photoUrls: List<String>.from(map['photoUrls'] ?? []),
@@ -95,18 +112,32 @@ class UserModel {
       maritalStatus: map['maritalStatus'] as String?,
       prayerLevel: map['prayerLevel'] as String?,
       religion: map['religion'] as String?,
-      height: map['height'] as int?,
+
+      // --- THE FIX IS HERE ---
+      // We check if it's a Number. If not (it's a String "5'5"), we return null
+      // instead of crashing. This lets the profile load safely.
+      height: map['height'] is int
+          ? map['height'] as int
+          : int.tryParse(map['height'].toString()),
+
+      // -----------------------
       city: map['city'] as String?,
       country: map['country'] as String?,
       profession: map['profession'] as String?,
       education: map['education'] as String?,
+      bio: map['bio'] as String?,
+      isPhotosBlurred: map['isPhotosBlurred'] as bool? ?? false,
       familyInfo: map['familyInfo'] as String?,
-      preferences: Map<String, dynamic>.from(map['preferences'] ?? {}),
 
+      // Robust Timestamp handling
       createdAt: map['createdAt'] is Timestamp
           ? map['createdAt'] as Timestamp
           : Timestamp.now(),
+
       isProfileComplete: map['isProfileComplete'] as bool? ?? false,
+      isVerified: map['isVerified'] as bool? ?? false,
+      likedBy: List<String>.from(map['likedBy'] ?? []),
+      matches: List<String>.from(map['matches'] ?? []),
     );
   }
 }

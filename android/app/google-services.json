@@ -7,20 +7,12 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:473710083163:android:2ed9d2425302ecba63137e",
+        "mobilesdk_app_id": "1:473710083163:android:644393ccca010f7463137e",
         "android_client_info": {
           "package_name": "com.saef.hamsafar"
         }
       },
       "oauth_client": [
-        {
-          "client_id": "473710083163-0ovmogmq1opdrh8ii30e1dvg5t60432v.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.saef.hamsafar",
-            "certificate_hash": "16b8b2380788d421333d47e088329c4d4c0439b2"
-          }
-        },
         {
           "client_id": "473710083163-lhubbt9j20u00u7i14p49l2dda8l65os.apps.googleusercontent.com",
           "client_type": 3
@@ -37,6 +29,13 @@
             {
               "client_id": "473710083163-lhubbt9j20u00u7i14p49l2dda8l65os.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "473710083163-79ar1bgtjer486688v1i4cltlr6qbinq.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.hamsafar"
+              }
             }
           ]
         }

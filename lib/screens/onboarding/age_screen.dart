@@ -1,17 +1,14 @@
-import 'dart:math'; 
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:hamsafar/viewmodels/onboarding_viewmodel.dart';
 import 'package:hamsafar/screens/onboarding/gender_screen.dart';
 
-
 const Color kSplashBackground = Color(0xfffadede);
 const Color kPrimaryPink = Color(0xFFFF5069);
 const Color kAccentPink = Color(0xFFFF8A9B);
 const Color kShadowColor = Color.fromRGBO(255, 80, 105, 0.3);
-const Color kLightPlaceholder = Color(
-  0xFFFFE9F1,
-); 
+const Color kLightPlaceholder = Color(0xFFFFE9F1);
 
 class AgeScreen extends StatefulWidget {
   const AgeScreen({super.key});
@@ -51,10 +48,7 @@ class _AgeScreenState extends State<AgeScreen>
     super.dispose();
   }
 
-  
   void _showConfettiEffect() {
-    
-    
     setState(() {
       _showConfetti = true;
     });
@@ -85,41 +79,32 @@ class _AgeScreenState extends State<AgeScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kSplashBackground, 
-      resizeToAvoidBottomInset: true, 
+      backgroundColor: kSplashBackground,
+      resizeToAvoidBottomInset: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back,
-            color: kPrimaryPink,
-          ), 
+          icon: const Icon(Icons.arrow_back, color: kPrimaryPink),
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      
+
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 24.0,
-            vertical: 0,
-          ), 
+          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 0),
           child: ConstrainedBox(
-            
             constraints: BoxConstraints(
               minHeight:
                   MediaQuery.of(context).size.height -
-                  MediaQuery.of(context).padding.top - 
-                  MediaQuery.of(context).padding.bottom - 
-                  kToolbarHeight, 
+                  MediaQuery.of(context).padding.top -
+                  MediaQuery.of(context).padding.bottom -
+                  kToolbarHeight,
             ),
             child: IntrinsicHeight(
-              
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  
                   SizedBox(
                     height: 5,
                     child: _isLoading
@@ -131,24 +116,17 @@ class _AgeScreenState extends State<AgeScreen>
                           )
                         : Container(color: Colors.transparent),
                   ),
-                  const SizedBox(height: 20), 
-                  
+                  const SizedBox(height: 20),
+
                   Stack(
                     alignment: Alignment.center,
                     children: [
-                      
                       if (_showConfetti)
                         ...List.generate(30, (index) {
-                          
-                          final random = Random(
-                            index * 137,
-                          ); 
-                          final angle =
-                              random.nextDouble() * 2 * pi; 
+                          final random = Random(index * 137);
+                          final angle = random.nextDouble() * 2 * pi;
                           final startRadius = 20.0;
-                          final endRadius =
-                              100.0 +
-                              random.nextDouble() * 50.0; 
+                          final endRadius = 100.0 + random.nextDouble() * 50.0;
                           final color = [
                             kPrimaryPink,
                             kAccentPink,
@@ -184,9 +162,7 @@ class _AgeScreenState extends State<AgeScreen>
                                 child: Transform.rotate(
                                   angle: rotation,
                                   child: Opacity(
-                                    opacity: opacity > 0
-                                        ? opacity
-                                        : 0, 
+                                    opacity: opacity > 0 ? opacity : 0,
                                     child: Container(
                                       width: size,
                                       height: size,
@@ -201,7 +177,7 @@ class _AgeScreenState extends State<AgeScreen>
                             },
                           );
                         }),
-                      
+
                       GestureDetector(
                         onTap: _showConfettiEffect,
                         child: Container(
@@ -233,7 +209,6 @@ class _AgeScreenState extends State<AgeScreen>
                   ),
                   const SizedBox(height: 24),
 
-                  
                   const Text(
                     'How old are you?',
                     style: TextStyle(
@@ -252,13 +227,13 @@ class _AgeScreenState extends State<AgeScreen>
                       height: 1.4,
                     ),
                   ),
-                  const SizedBox(height: 40), 
-                  
+                  const SizedBox(height: 40),
+
                   Container(
-                    height: 150, 
+                    height: 150,
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.5), 
+                      color: Colors.white.withOpacity(0.5),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
                         color: kPrimaryPink.withOpacity(0.2),
@@ -268,23 +243,21 @@ class _AgeScreenState extends State<AgeScreen>
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        
                         Icon(
                           Icons.chevron_left,
                           color: Colors.grey.shade400,
                           size: 30,
                         ),
                         const SizedBox(width: 10),
-                        
+
                         Expanded(
-                          
                           child: RotatedBox(
                             quarterTurns: 3,
                             child: ListWheelScrollView.useDelegate(
                               controller: _scrollController,
-                              itemExtent: 65, 
-                              perspective: 0.005, 
-                              diameterRatio: 2.0, 
+                              itemExtent: 65,
+                              perspective: 0.005,
+                              diameterRatio: 2.0,
                               physics: const FixedExtentScrollPhysics(),
                               onSelectedItemChanged: (index) {
                                 setState(() {
@@ -298,16 +271,13 @@ class _AgeScreenState extends State<AgeScreen>
                                   }
                                   final age = 18 + index;
                                   final isSelected = age == _selectedAge;
-                                  
+
                                   double opacity =
                                       1.0 -
                                       (index - _scrollController.initialItem)
                                               .abs() *
                                           0.4;
-                                  opacity = opacity.clamp(
-                                    0.2,
-                                    1.0,
-                                  ); 
+                                  opacity = opacity.clamp(0.2, 1.0);
 
                                   return RotatedBox(
                                     quarterTurns: 1,
@@ -317,30 +287,26 @@ class _AgeScreenState extends State<AgeScreen>
                                           milliseconds: 150,
                                         ),
                                         style: TextStyle(
-                                          fontSize: isSelected
-                                              ? 44
-                                              : 30, 
+                                          fontSize: isSelected ? 44 : 30,
                                           fontWeight: isSelected
                                               ? FontWeight.bold
                                               : FontWeight.w500,
                                           color: isSelected
                                               ? kPrimaryPink
                                               : Colors.grey.shade600
-                                                    .withOpacity(
-                                                      opacity,
-                                                    ), 
+                                                    .withOpacity(opacity),
                                         ),
                                         child: Text('$age'),
                                       ),
                                     ),
                                   );
                                 },
-                                childCount: 83, 
+                                childCount: 83,
                               ),
                             ),
                           ),
                         ),
-                        
+
                         const SizedBox(width: 10),
                         Icon(
                           Icons.chevron_right,
@@ -351,9 +317,8 @@ class _AgeScreenState extends State<AgeScreen>
                     ),
                   ),
 
-                  
-                  const Spacer(), 
-                  
+                  const Spacer(),
+
                   Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 20,
@@ -369,16 +334,16 @@ class _AgeScreenState extends State<AgeScreen>
                       ),
                     ),
                   ),
-                  const SizedBox(height: 10), 
-                  
+                  const SizedBox(height: 10),
+
                   SizedBox(
-                    width: 250, 
+                    width: 250,
                     height: 56,
                     child: ElevatedButton(
-                      onPressed: _isLoading ? null : _handleContinue,
+                      onPressed: _handleContinue,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: kPrimaryPink, 
-                        foregroundColor: Colors.white, 
+                        backgroundColor: kPrimaryPink,
+                        foregroundColor: Colors.white,
                         disabledBackgroundColor: kAccentPink.withOpacity(0.5),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(50),
@@ -386,16 +351,7 @@ class _AgeScreenState extends State<AgeScreen>
                         elevation: 5,
                         shadowColor: kShadowColor,
                       ),
-                      child: _isLoading
-                          ? const SizedBox(
-                              height: 24,
-                              width: 24,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2.5,
-                                color: Colors.white,
-                              ),
-                            )
-                          : const Text(
+                      child: const Text(
                               'Continue',
                               style: TextStyle(
                                 fontSize: 18,
@@ -405,7 +361,7 @@ class _AgeScreenState extends State<AgeScreen>
                             ),
                     ),
                   ),
-                  const SizedBox(height: 40), 
+                  const SizedBox(height: 40),
                 ],
               ),
             ),

@@ -36,11 +36,6 @@ class OnboardingViewModel extends ChangeNotifier {
   // Screen 8: Family Info
   String? familyInfo;
 
-  // Screen 9: Preferences
-  Map<String, dynamic> preferences = {
-    'ageRange': [20, 30],
-    'sect': [],
-  };
 
   String? maritalStatus;
 
@@ -59,22 +54,9 @@ class OnboardingViewModel extends ChangeNotifier {
   String get hobbiesDisplay =>
       hobbies.isEmpty ? 'None selected' : hobbies.join(', ');
 
-  String get prefsAgeRangeDisplay {
-    List<dynamic> range = preferences['ageRange'] as List<dynamic>? ?? [18, 50];
-    return '${range[0]}-${range[1]} years';
-  }
+  
 
-  String get prefsMaritalStatusDisplay {
-    List<dynamic> status =
-        preferences['prefsMaritalStatus'] as List<dynamic>? ?? [];
-    return status.isEmpty ? 'Any' : status.cast<String>().join(', ');
-  }
-
-  String get prefsSectDisplay {
-    List<dynamic> sects = preferences['prefsSect'] as List<dynamic>? ?? [];
-    return sects.isEmpty ? 'Any' : sects.cast<String>().join(', ');
-  }
-
+  
   // Setters
 
   void updateNameEmailPhone({String? n, String? e, String? p}) {
@@ -148,29 +130,6 @@ class OnboardingViewModel extends ChangeNotifier {
 
   void updateFamilyBio(String newBio) {
     familyInfo = newBio;
-    notifyListeners();
-  }
-
-  void updatePreferences({
-    RangeValues? newAgeRange,
-    List<String>? newMaritalStatus,
-    List<String>? newSect,
-    // Add other preferences here later if needed
-  }) {
-    if (newAgeRange != null) {
-      // Store age range as a List<double> or List<int> in the map
-      preferences['ageRange'] = [
-        newAgeRange.start.toInt(),
-        newAgeRange.end.toInt(),
-      ];
-    }
-    if (newMaritalStatus != null) {
-      preferences['prefsMaritalStatus'] =
-          newMaritalStatus; // Use a distinct key
-    }
-    if (newSect != null) {
-      preferences['prefsSect'] = newSect; // Use a distinct key
-    }
     notifyListeners();
   }
 

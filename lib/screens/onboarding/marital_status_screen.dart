@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:hamsafar/screens/onboarding/face_detection_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:hamsafar/viewmodels/onboarding_viewmodel.dart';
-import 'package:hamsafar/screens/onboarding/review_screen.dart';
 
 
 const Color kSplashBackground = Color(0xfffadede);
@@ -48,7 +48,7 @@ class _MaritalStatusScreenState extends State<MaritalStatusScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => const ReviewScreen(),
+        builder: (context) => const FaceDetectionScreen(),
       ), 
     );
   }

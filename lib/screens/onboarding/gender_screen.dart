@@ -203,7 +203,7 @@ class _GenderScreenState extends State<GenderScreen> {
                     width: 250,
                     height: 56,
                     child: ElevatedButton(
-                      onPressed: _isLoading || _selectedGender == null
+                      onPressed: _selectedGender == null
                           ? null
                           : _handleContinue,
                       style: ElevatedButton.styleFrom(
@@ -216,16 +216,7 @@ class _GenderScreenState extends State<GenderScreen> {
                         elevation: _isLoading ? 0 : 5,
                         shadowColor: kShadowColor,
                       ),
-                      child: _isLoading
-                          ? const SizedBox(
-                              height: 24,
-                              width: 24,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2.5,
-                                color: Colors.white,
-                              ),
-                            )
-                          : const Text(
+                      child: const Text(
                               'Continue',
                               style: TextStyle(
                                 fontSize: 18,
